@@ -27,6 +27,19 @@ Jupyter notebooks that reproduce the analyses and figures of the two papers from
 | `kanon_durch_abstimmung.ipynb` | DHd2027 (German) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/temporal-communities/guardian/blob/main/notebooks/kanon_durch_abstimmung.ipynb) [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/temporal-communities/guardian/HEAD?labpath=notebooks%2Fkanon_durch_abstimmung.ipynb) |
 | `the_best_100_novels_of_all_time.ipynb` | DH2027 (English) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/temporal-communities/guardian/blob/main/notebooks/the_best_100_novels_of_all_time.ipynb) [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/temporal-communities/guardian/HEAD?labpath=notebooks%2Fthe_best_100_novels_of_all_time.ipynb) |
 
+### Running the notebooks locally
+
+Requires Python 3.12 or later (needed for NetworkX 3.7) and Git.
+
+```bash
+git clone https://github.com/temporal-communities/guardian.git
+cd guardian
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt jupyterlab
+jupyter lab
+```
+
 ## Credits
 
 The dataset was compiled, reconciled with Wikidata and enriched by
