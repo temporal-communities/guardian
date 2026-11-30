@@ -1,0 +1,54 @@
+# This CITATION.cff file was generated with cffinit.
+# Visit https://bit.ly/cffinit to generate yours today!
+
+cff-version: 1.2.0
+title: >-
+  The Guardian's "100 Best Novels of All Time" (2026) in
+  Context
+message: 'If you use this dataset, please cite it as below.'
+type: dataset
+authors:
+  - family-names: Fischer
+    given-names: Frank
+    email: fr.fischer@fu-berlin.de
+    affiliation: Freie Universität Berlin
+    orcid: 'https://orcid.org/0000-0003-2419-6629'
+  - family-names: Lau
+    given-names: Ashley
+    affiliation: Freie Universität Berlin
+    orcid: 'https://orcid.org/0009-0002-9499-3981'
+  - family-names: Altmann
+    given-names: Marc
+    affiliation: Freie Universität Berlin
+    orcid: 'https://orcid.org/0009-0007-3464-046X'
+  - family-names: Lubin
+    given-names: Jonah
+    affiliation: Harvard University
+    orcid: 'https://orcid.org/0009-0000-7900-1994'
+  - family-names: Untner
+    given-names: Laura
+    affiliation: Freie Universität Berlin
+    orcid: 'https://orcid.org/0000-0002-9649-0870'
+repository-code: 'https://github.com/temporal-communities/guardian'
+abstract: >-
+  Machine-readable data on the Guardian's list of the "100
+  Best Novels of All Time" (2026): the ranked top-ten
+  ballots of all 172 expert voters, the voters themselves,
+  and the resulting voter–work network. For comparison, the
+  dataset adds the Guardian readers' top 100 (2026) and
+  Robert McCrum's 100 greatest novels (The Observer, 2003).
+  All 713 works, their authors and the voters are linked to
+  Wikidata and enriched with Goodreads ratings, Wikipedia
+  sitelinks and QRank.
+keywords:
+  - literary canon
+  - canon formation
+  - novels
+  - book lists
+  - The Guardian
+  - Wikidata
+  - network analysis
+  - computational literary studies
+license: CC0-1.0
+version: 1.0.0
+date-released: '2026-11-30'

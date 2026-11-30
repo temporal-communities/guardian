@@ -1,0 +1,4 @@
+networkx==3.7
+pandas
+numpy
+matplotlib

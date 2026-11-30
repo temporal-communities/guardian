@@ -1,0 +1,48 @@
+name	entity	datatype	wikidata_property	description	files
+label	node	string		GraphML display label: work_title for work nodes, voter_name for voter nodes.	2026-guardian-experts-network.graphml
+node_type	node	string		GraphML node type: 'work' or 'voter'.	2026-guardian-experts-network.graphml
+ballot_position	ballot	integer		Position of the work on the voter's top ten (1–10).	2026-guardian-experts-ballots.json
+list_rank	list	integer		Rank of the work in the published list (1–100); tied works share a rank as printed in the source (e.g. no rank 13 in the readers' list, two works at =14). In the ballots JSON: the work's rank in the experts' top 100, empty if it did not make it.	2003-observer-100.tsv; 2026-guardian-readers-100.tsv; 2026-guardian-experts-ballots.json
+work_title	work	string		Title as given in the source list or ballot (not normalised).	2003-observer-100.tsv; 2026-guardian-readers-100.tsv; 2026-guardian-experts-ballots.json; works-metadata.tsv
+work_qid	work	Wikidata QID		Wikidata item of the work; main join key for works.	2003-observer-100.tsv; 2026-guardian-readers-100.tsv; 2026-guardian-experts-ballots.json; 2026-guardian-experts-network.graphml; works-metadata.tsv
+work_gnd	work	GND ID	P227	GND identifier of the work.	2003-observer-100.tsv; 2026-guardian-readers-100.tsv
+work_goodreads_id	work	string		Goodreads book ID (as in goodreads.com/book/show/<id>).	2003-observer-100.tsv; 2026-guardian-readers-100.tsv; 2026-guardian-experts-network.graphml; works-metadata.tsv
+work_openlibrary_id	work	string	P648	Open Library ID as given by the Guardian; normally a work ID (OL…W), but the same work can carry different IDs on different ballots, and one ballot has an edition ID (OL…M).	2026-guardian-experts-ballots.json
+work_volumes	work	integer		Number of volumes when a list entry is a multi-volume work or cycle; empty otherwise.	2003-observer-100.tsv; 2026-guardian-readers-100.tsv; 2026-guardian-experts-network.graphml
+work_pub_date	work	Wikidata time	P577	Publication date(s) from Wikidata (P577) as exported, normalised to YYYY-MM-DDThh:mm:ssZ (unknown month/day written as 01); several values separated by ';'. Raw values, use work_pub_year_edtf for analysis.	2003-observer-100.tsv; 2026-guardian-readers-100.tsv
+work_pub_year_edtf	work	EDTF string	P577	Publication year in EDTF, e.g. 1847 (one year), {1871,1872} (several years), 1759/1767 (interval); empty where unknown.	2003-observer-100.tsv; 2026-guardian-readers-100.tsv; works-metadata.tsv
+work_pub_year	work	integer	P577	First (earliest) year of work_pub_year_edtf as integer, for numeric analysis (network GraphML only).	2026-guardian-experts-network.graphml
+work_language	work	string	P407	Language(s) of the work (Wikidata labels), e.g. 'Early Modern Spanish'; several values separated by ';' (e.g. 'English;Newspeak').	2003-observer-100.tsv; 2026-guardian-readers-100.tsv
+work_language_category	work	string		Language grouped into categories for comparison, e.g. 'Spanish'.	2003-observer-100.tsv; 2026-guardian-readers-100.tsv; 2026-guardian-experts-network.graphml; works-metadata.tsv
+author_name	author	string		Author name as given in the source (not normalised).	2003-observer-100.tsv; 2026-guardian-readers-100.tsv; 2026-guardian-experts-ballots.json; 2026-guardian-experts-network.graphml; works-metadata.tsv
+author_qid	author	Wikidata QID		Wikidata item of the author; join key for authors. Empty for anonymous works.	2003-observer-100.tsv; 2026-guardian-readers-100.tsv; 2026-guardian-experts-network.graphml; works-metadata.tsv
+author_gnd	author	GND ID	P227	GND identifier of the author.	2003-observer-100.tsv; 2026-guardian-readers-100.tsv
+author_gender	author	string	P21	Sex or gender of the author (Wikidata label). Empty for anonymous works.	2003-observer-100.tsv; 2026-guardian-readers-100.tsv; 2026-guardian-experts-network.graphml; works-metadata.tsv
+voter_id	voter	string		Guardian's internal hash ID of the voter; join key between voters TSV and ballots JSON.	2026-guardian-experts-ballots.json; 2026-guardian-experts-voters.tsv
+voter_slug	voter	string		Guardian's URL slug for the voter.	2026-guardian-experts-ballots.json; 2026-guardian-experts-voters.tsv
+voter_name	voter	string		Voter name as given by the Guardian.	2026-guardian-experts-ballots.json; 2026-guardian-experts-voters.tsv
+voter_qid	voter	Wikidata QID		Wikidata item of the voter.	2026-guardian-experts-ballots.json; 2026-guardian-experts-voters.tsv; 2026-guardian-experts-network.graphml
+voter_guardian_profile_id	voter	string	P10723	The Guardian contributor profile ID; empty where the voter has none.	2026-guardian-experts-voters.tsv
+voter_gender	voter	string	P21	Sex or gender of the voter (Wikidata label).	2026-guardian-experts-voters.tsv
+voter_is_academic	voter	boolean		Guardian role flag: academic. Written as true/false.	2026-guardian-experts-ballots.json; 2026-guardian-experts-voters.tsv
+voter_is_critic	voter	boolean		Guardian role flag: critic. False for all 172 voters in the source data.	2026-guardian-experts-ballots.json; 2026-guardian-experts-voters.tsv
+voter_is_author	voter	boolean		Guardian role flag: author. Written as true/false.	2026-guardian-experts-ballots.json; 2026-guardian-experts-voters.tsv
+voter_is_journalist	voter	boolean		Guardian role flag: journalist. Written as true/false.	2026-guardian-experts-ballots.json; 2026-guardian-experts-voters.tsv
+voter_headshot_url	voter	URL		Portrait image URL (ballots JSON only, not for every voter); the URL does not resolve without authentication.	2026-guardian-experts-ballots.json
+ballot_revealed	ballot	boolean		Guardian page flag: entry was revealed on the published page. True for all 1,720 votes in the source data.	2026-guardian-experts-ballots.json
+work_goodreads_ratings	work	integer		Number of Goodreads ratings of the work; empty where there is no work_goodreads_id.	2026-guardian-experts-network.graphml; works-metadata.tsv
+work_goodreads_ratings_retrieved	work	ISO 8601 datetime		Timestamp (ISO 8601, UTC) when the work's Goodreads page was saved locally; work_goodreads_ratings was extracted from that saved copy.	2026-guardian-experts-network.graphml; works-metadata.tsv
+work_wikipedia_sitelinks	work	integer		Number of Wikipedia articles linked from the work's Wikidata item (sitelinks to other Wikimedia projects are not counted).	2026-guardian-experts-network.graphml; works-metadata.tsv
+work_wikipedia_sitelinks_retrieved	work	ISO 8601 datetime		Timestamp (ISO 8601, UTC) when work_wikipedia_sitelinks was retrieved.	2026-guardian-experts-network.graphml; works-metadata.tsv
+work_qrank	work	integer		QRank of the work's Wikidata item (Wikimedia page views, not only Wikipedia); empty where the item has no QRank.	2026-guardian-experts-network.graphml; works-metadata.tsv
+work_qrank_retrieved	work	ISO 8601 datetime		Timestamp (ISO 8601, UTC) when work_qrank was retrieved.	2026-guardian-experts-network.graphml; works-metadata.tsv
+author_wikipedia_sitelinks	author	integer		Number of Wikipedia articles linked from the author's Wikidata item (sitelinks to other Wikimedia projects are not counted).	2026-guardian-experts-network.graphml; works-metadata.tsv
+author_wikipedia_sitelinks_retrieved	author	ISO 8601 datetime		Timestamp (ISO 8601, UTC) when author_wikipedia_sitelinks was retrieved.	2026-guardian-experts-network.graphml; works-metadata.tsv
+author_qrank	author	integer		QRank of the author's Wikidata item (Wikimedia page views, not only Wikipedia); empty where the item has no QRank or there is no author_qid.	2026-guardian-experts-network.graphml; works-metadata.tsv
+author_qrank_retrieved	author	ISO 8601 datetime		Timestamp (ISO 8601, UTC) when author_qrank was retrieved.	2026-guardian-experts-network.graphml; works-metadata.tsv
+voter_wikipedia_sitelinks	voter	integer		Number of Wikipedia articles linked from the voter's Wikidata item (sitelinks to other Wikimedia projects are not counted).	2026-guardian-experts-voters.tsv
+voter_wikipedia_sitelinks_retrieved	voter	ISO 8601 datetime		Timestamp (ISO 8601, UTC) when voter_wikipedia_sitelinks was retrieved.	2026-guardian-experts-voters.tsv
+voter_qrank	voter	integer		QRank of the voter's Wikidata item (Wikimedia page views, not only Wikipedia); empty where the item has no QRank.	2026-guardian-experts-voters.tsv
+voter_qrank_retrieved	voter	ISO 8601 datetime		Timestamp (ISO 8601, UTC) when voter_qrank was retrieved.	2026-guardian-experts-voters.tsv
+ballot	ballot	array		A voter's top ten (ballots JSON only); one object per vote.	2026-guardian-experts-ballots.json
+weight	edge	double		GraphML edge weight between voter and work (undirected graph; currently always 1).	2026-guardian-experts-network.graphml

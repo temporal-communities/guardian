@@ -1,0 +1,7 @@
+notebooks/figures/
+notebooks/guardian-100-best-novels-2026.txt
+
+.ipynb_checkpoints/
+.venv/
+__pycache__/
+.DS_Store
