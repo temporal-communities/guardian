@@ -20,12 +20,12 @@ Not included: The Guardian also published texts written by the voters: short int
 
 ## `notebooks/`
 
-Jupyter notebooks that reproduce the analyses and figures of the two papers from the data in `data/`. They run in the browser via Colab or Binder, or locally with the packages in `requirements.txt`. The notebooks were created with the help of Claude Opus 5.5 (Anthropic).
+Jupyter notebooks that reproduce the analyses and figures of the two papers from the data in `data/`. They run in the browser via Colab or Binder, or locally with the packages in `requirements.txt`. The notebooks were revised with the assistance of Claude Opus 5.5 (Anthropic).
 
 | Notebook | Paper | Run |
 |---|---|---|
 | `kanon_durch_abstimmung.ipynb` | DHd2027 (German) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/temporal-communities/guardian/blob/main/notebooks/kanon_durch_abstimmung.ipynb) [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/temporal-communities/guardian/HEAD?labpath=notebooks%2Fkanon_durch_abstimmung.ipynb) |
-| `best_novels_of_all_time.ipynb` | DH2027 (English) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/temporal-communities/guardian/blob/main/notebooks/best_novels_of_all_time.ipynb) [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/temporal-communities/guardian/HEAD?labpath=notebooks%2Fbest_novels_of_all_time.ipynb) |
+| `the_best_100_novels_of_all_time.ipynb` | DH2027 (English) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/temporal-communities/guardian/blob/main/notebooks/the_best_100_novels_of_all_time.ipynb) [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/temporal-communities/guardian/HEAD?labpath=notebooks%2Fthe_best_100_novels_of_all_time.ipynb) |
 
 ## Credits
 
